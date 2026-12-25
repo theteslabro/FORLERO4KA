@@ -9494,3 +9494,369 @@ body.light-theme .clicker-progress {
     object-fit: contain;
     border-radius: 10px;
 }
+
+@font-face {
+    font-family: 'Versus';
+    src: local('Versus');
+    font-display: swap;
+}
+
+/* From Uiverse.io by doniaskima - https://uiverse.io/doniaskima/swift-newt-52
+   MIT License, Copyright (c) doniaskima (doniaskima) */
+.month10-btn-96,
+.month10-btn-96 *,
+.month10-btn-96::before,
+.month10-btn-96::after,
+.month10-btn-96 *::before,
+.month10-btn-96 *::after {
+    box-sizing: border-box;
+    border: 0 solid;
+}
+
+.month10-btn-96 {
+    position: relative;
+    display: block;
+    width: 112px;
+    height: 56px;
+    padding: 0;
+    background: transparent;
+    color: #f1f1f1;
+    cursor: pointer;
+    perspective: 800px;
+    transform-style: preserve-3d;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.month10-btn-96:disabled {
+    cursor: default;
+}
+
+.month10-btn-96 span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #191919;
+    color: #f1f1f1;
+    transform: rotateX(0deg);
+    transform-origin: top center;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.month10-btn-96::before,
+.month10-btn-96::after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    background: #333;
+    content: "";
+}
+
+.month10-btn-96::after {
+    width: 0;
+    background: #555;
+}
+
+.month10-btn-96:hover span {
+    transform: rotateX(35deg);
+}
+
+.month10-btn-96:hover::after {
+    animation: month10-progress-bar 1.2s;
+}
+
+.month10-btn-96:focus-visible {
+    outline: 2px solid #aaa;
+    outline-offset: 4px;
+}
+
+@keyframes month10-progress-bar {
+    0% { width: 0; opacity: 1; }
+    10% { width: 15%; opacity: 1; }
+    25% { width: 25%; opacity: 1; }
+    40% { width: 35%; opacity: 1; }
+    55% { width: 75%; opacity: 1; }
+    60% { width: 100%; opacity: 1; }
+    100% { width: 100%; opacity: 0; }
+}
+
+/* From Uiverse.io by adamgiebl - https://uiverse.io/adamgiebl/thin-lionfish-5
+   MIT License, Copyright (c) adamgiebl (Adam Giebl) */
+.month10-dots-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+}
+
+.month10-dot {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    border-radius: 10px;
+    background-color: #b3d4fc;
+    animation: month10-pulse 1.5s infinite ease-in-out;
+}
+
+.month10-dot:last-child {
+    margin-right: 0;
+}
+
+.month10-dot:nth-child(1) { animation-delay: -0.3s; }
+.month10-dot:nth-child(2) { animation-delay: -0.1s; }
+.month10-dot:nth-child(3) { animation-delay: 0.1s; }
+
+@keyframes month10-pulse {
+    0%, 100% {
+        transform: scale(0.8);
+        background-color: #b3d4fc;
+        box-shadow: 0 0 0 0 rgba(178, 212, 252, 0.7);
+    }
+    50% {
+        transform: scale(1.2);
+        background-color: #6793fb;
+        box-shadow: 0 0 0 10px rgba(178, 212, 252, 0);
+    }
+}
+
+.month10-title-card {
+    width: min(900px, calc(100vw - 40px));
+    min-height: 92px;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem 2rem;
+    border: 0;
+    border-radius: 30px;
+    background: #212121;
+    box-shadow: 15px 15px 30px rgb(25, 25, 25), -15px -15px 30px rgb(60, 60, 60);
+    color: #f0f0f0;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.month10-title-card h1 {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 1.75rem;
+    font-weight: 800;
+}
+
+.month10-title-card {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(24px);
+}
+
+body.month10-mode #month10-view.month10-revealed .month10-title-card {
+    visibility: visible;
+    animation: month10-card-enter 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+body.month10-mode #month10-view.month10-revealed .month10-title-card {
+    animation-delay: 0s;
+    animation-name: month10-card-enter;
+    animation-duration: 1.1s;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation-fill-mode: both;
+}
+
+.month10-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: grid;
+    padding: 1.25rem;
+    place-items: center;
+    background: rgba(0, 0, 0, 0.78);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.month10-confirm-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.month10-confirm-panel {
+    width: min(100%, 360px);
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: #111;
+    color: #f1f1f1;
+    text-align: center;
+    transform: translateY(12px) scale(0.98);
+    transition: transform 0.3s ease;
+}
+
+.month10-confirm-overlay.is-open .month10-confirm-panel {
+    transform: translateY(0) scale(1);
+}
+
+.month10-confirm-panel h2 {
+    margin-bottom: 1.5rem;
+    font-family: 'Versus', 'Arial', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+.month10-confirm-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.month10-loader-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 4000;
+    background: #000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+.month10-loader-overlay.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.month10-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    display: none;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+body.month10-transitioning .month-view.active {
+    animation: month10-page-exit 1.25s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    pointer-events: none;
+}
+
+@keyframes month10-page-exit {
+    to {
+        opacity: 0;
+        filter: blur(18px);
+        transform: scale(0.94);
+    }
+}
+
+@keyframes month10-card-enter {
+    from { opacity: 0; filter: blur(7px); transform: translateY(28px) scale(0.96); }
+    to { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
+}
+
+body.month10-mode {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #000 !important;
+    color: #e5e5e5 !important;
+    font-family: 'Versus', 'Arial', sans-serif !important;
+}
+
+body.month10-mode *,
+body.month10-mode *::before,
+body.month10-mode *::after {
+    font-family: 'Versus', 'Arial', sans-serif !important;
+}
+
+body.month10-mode .month10-title-card h1 {
+    font-family: 'Montserrat', sans-serif !important;
+}
+
+body.month10-mode #particles-canvas,
+body.month10-mode #theme-toggle,
+body.month10-mode #nav-left,
+body.month10-mode #nav-right {
+    display: none !important;
+}
+
+body.month10-mode #bloomCanvas {
+    display: block;
+}
+
+body.month10-mode .views-container {
+    z-index: 1;
+    min-height: 100vh;
+    overflow: visible;
+    background: transparent;
+}
+
+body.month10-mode .month-view:not(#month10-view) {
+    display: none !important;
+}
+
+body.month10-mode #month10-view {
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2rem;
+    padding: 9vh 1.5rem 3rem;
+    overflow: visible;
+    background: transparent;
+}
+
+body.month10-mode .month-picker-overlay,
+body.month10-mode .month10-confirm-overlay {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    body.month10-mode #month10-view {
+        gap: 1.25rem;
+        padding: calc(7vh + env(safe-area-inset-top)) 1rem 2rem;
+    }
+
+    .month10-title-card {
+        min-height: 76px;
+        padding: 1rem;
+    }
+
+    .month10-title-card h1 {
+        font-size: 1.35rem;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.month10-transitioning .month-view.active {
+        animation-duration: 0.01ms !important;
+    }
+}
+
+body.month10-mode #bloomCanvas {
+    display: none !important;
+}
+
+body.month10-mode #month10-view {
+    display: block !important;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #000 !important;
+}
+
+#month10-content-frame {
+    display: block;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    border: 0;
+    background: #000;
+}

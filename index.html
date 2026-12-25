@@ -9,6 +9,7 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <!-- Подключаем наш файл со стилями -->
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="staggered-menu.css">
     <!-- Подключаем красивые шрифты от Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,18 +19,9 @@
 </head>
 
 <body>
-    <!-- Переключатель темы (Темная / Светлая) -->
-    <button id="theme-toggle" class="theme-toggle-btn" aria-label="Переключить тему">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" class="theme-icon">
-            <circle cx="12" cy="12" r="5" />
-            <path
-                d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-        </svg>
-    </button>
-
     <!-- Холст для рисования летающих сердечек на фоне -->
     <canvas id="particles-canvas"></canvas>
+    <canvas id="bloomCanvas" class="month10-canvas" aria-hidden="true"></canvas>
 
     <!-- Контейнер для всех месяцев (для SPA) -->
     <div class="views-container">
@@ -96,6 +88,10 @@
                     <button class="month-picker-card" data-month="9">
                         <span>9</span>
                         <strong>Девятый месяц</strong>
+                    </button>
+                    <button class="month-picker-card" data-month="10">
+                        <span>10</span>
+                        <strong>Десятый месяц</strong>
                     </button>
                 </div>
             </div>
@@ -3779,7 +3775,7 @@
                     <p>Мне нравится узнавать тебя понемногу и снова удивляться. Твоим мыслям, твоей заботе, твоему характеру, твоему смеху. Мне нравится, что мы можем быть нежными, смешными, серьёзными и немного нелепыми — настоящими. Я не хочу придумывать идеальную сказку: мне дороже наша живая история, в которой мы учимся слышать друг друга, поддерживать и быть рядом.</p>
                     <p>Спасибо тебе за доверие, за терпение и за то, что делишься со мной своим миром. Спасибо за все минуты, когда ты просто была собой. Ты не обязана быть идеальной, чтобы быть моей любимой. Я люблю тебя целиком — за большие мечты и за маленькие привычки, за сияющие дни и за те, когда хочется просто обняться и помолчать.</p>
                     <p>Я хочу, чтобы впереди у нас было ещё много поводов смеяться, новых мест, уютных вечеров и историй со словами «помнишь, как тогда?». И если у нас впереди целая дорога, я рад идти по ней рядом с тобой — шаг за шагом, без спешки, выбирая нас каждый день.</p>
-                    <p class="m9-letter-sign">С девятым месяцем нас.<br>Очень люблю тебя, котя.<br><span>— твой кошкомальчик ♡</span></p>
+                    <p class="m9-letter-sign">С девятым месяцем нас.<br>Очень люблю тебя, котя.<br><span>— твой человек ♡</span></p>
                 </article>
             </section>
 
@@ -3806,7 +3802,7 @@
                     <div class="m9-game-copy">
                         <span class="m9-game-number">ИГРА 02</span>
                         <h3>Поймай мою любовь</h3>
-                        <p>У тебя 20 секунд, чтобы собрать падающие сердечки. Проверим, сколько успеешь поймать?</p>
+                        <p>У тебя 20 секунд, чтобы собрать падающие сердечки. Проверим, сколько обнимашек успеешь поймать?</p>
                     </div>
                     <div class="m9-catch-game">
                         <div class="m9-catch-score">Поймано: <strong id="m9-catch-score">0</strong><span> · </span><span id="m9-catch-time">20 сек</span></div>
@@ -3826,7 +3822,36 @@
             </section>
         </div> <!-- Конец МЕСЯЦ 9 -->
 
+        <!-- =================== МЕСЯЦ 10 =================== -->
+        <section id="month10-view" class="month-view month10-view" aria-label="Десятый месяц">
+            <iframe id="month10-content-frame" src="month10/index.html" title="Десять месяцев вместе"></iframe>
+        </section>
+
     </div> <!-- Конец views-container -->
+
+    <div class="month10-confirm-overlay" id="month10-confirm" aria-hidden="true">
+        <div class="month10-confirm-panel" role="dialog" aria-modal="true" aria-labelledby="month10-confirm-title">
+            <h2 id="month10-confirm-title">Вы уверены?</h2>
+            <div class="month10-confirm-actions">
+                <!-- From Uiverse.io by doniaskima - https://uiverse.io/doniaskima/swift-newt-52
+                     MIT License, Copyright (c) doniaskima (doniaskima) -->
+                <button id="month10-confirm-yes" class="month10-btn-96" type="button"><span>Да</span></button>
+                <button id="month10-confirm-no" class="month10-btn-96" type="button"><span>Нет</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- From Uiverse.io by adamgiebl - https://uiverse.io/adamgiebl/thin-lionfish-5
+         MIT License, Copyright (c) adamgiebl (Adam Giebl) -->
+    <div class="month10-loader-overlay" id="month10-loader" aria-hidden="true">
+        <section class="month10-dots-container" aria-label="Загрузка">
+            <div class="month10-dot"></div>
+            <div class="month10-dot"></div>
+            <div class="month10-dot"></div>
+            <div class="month10-dot"></div>
+            <div class="month10-dot"></div>
+        </section>
+    </div>
 
     <!-- Модалка для просмотра фото (прямой потомок body, чтобы центрироваться по ЭКРАНУ) -->
     <div class="m7-lightbox-overlay" id="m7-lightbox" aria-hidden="true">
@@ -3846,6 +3871,8 @@
     </div>
 
     <script src="script.js"></script>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="staggered-menu.js"></script>
 </body>
 
 </html>

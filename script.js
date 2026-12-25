@@ -136,24 +136,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ==================================================================== //
-    // 4. Тумблер Темной / Светлой Темы
-    // ==================================================================== //
-    const themeBtn = document.getElementById('theme-toggle');
-    const body = document.body;
-
-    const sunSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="theme-icon"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`;
-    const moonSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="theme-icon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
-
-    themeBtn.addEventListener('click', () => {
-        body.classList.toggle('light-theme');
-        if (body.classList.contains('light-theme')) {
-            themeBtn.innerHTML = moonSVG;
-        } else {
-            themeBtn.innerHTML = sunSVG;
-        }
-    });
-
-    // ==================================================================== //
     // 5. ИНТЕРАКТИВНАЯ РОМАШКА С КУЛАКОМ
     // ==================================================================== //
     const daisyContainer = document.getElementById('daisy-container');
@@ -319,11 +301,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const month7View = document.getElementById('month7-view');
     const month8View = document.getElementById('month8-view');
     const month9View = document.getElementById('month9-view');
+    const month10View = document.getElementById('month10-view');
     const monthPickerOverlay = document.getElementById('month-picker-overlay');
     const monthPickerClose = document.getElementById('month-picker-close');
     const monthPickerCards = document.querySelectorAll('.month-picker-card');
+    const month10Confirm = document.getElementById('month10-confirm');
+    const month10ConfirmYes = document.getElementById('month10-confirm-yes');
+    const month10ConfirmNo = document.getElementById('month10-confirm-no');
+    const month10Loader = document.getElementById('month10-loader');
+    let startMonth10Bloom = () => {};
 
-    const totalMonths = 9;
+    const totalMonths = 10;
     let currentMonth = 1;
 
     function setNavArrowVisibility(toMonth) {
@@ -352,6 +340,60 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.classList.remove('month-picker-open');
     }
 
+    function openMonth10Confirm() {
+        closeMonthPicker();
+        if (!month10Confirm) return;
+        month10Confirm.classList.add('is-open');
+        month10Confirm.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('month10-confirm-open');
+        if (month10ConfirmYes) month10ConfirmYes.focus();
+    }
+
+    function closeMonth10Confirm() {
+        if (!month10Confirm) return;
+        month10Confirm.classList.remove('is-open');
+        month10Confirm.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('month10-confirm-open');
+    }
+
+    function enterMonth10() {
+        closeMonth10Confirm();
+        if (month10Loader) {
+            month10Loader.classList.add('is-visible');
+            month10Loader.setAttribute('aria-hidden', 'false');
+        }
+        document.body.classList.add('month10-transitioning');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        window.setTimeout(() => {
+            const views = [month1View, month2View, month3View, month4View, month5View, month6View, month7View, month8View, month9View, month10View];
+            views.forEach(view => {
+                if (view) view.classList.remove('active', 'exit-left', 'exit-right');
+            });
+            if (month10View) month10View.classList.add('active');
+
+            currentMonth = 10;
+            document.title = 'Десятый месяц';
+            document.body.classList.remove('month10-transitioning');
+            document.body.classList.add('month10-mode');
+
+            window.setTimeout(() => {
+                if (month10Loader) {
+                    month10Loader.classList.remove('is-visible');
+                    month10Loader.setAttribute('aria-hidden', 'true');
+                }
+            }, 450);
+        }, 2600);
+    }
+
+    if (month10ConfirmYes) month10ConfirmYes.addEventListener('click', enterMonth10);
+    if (month10ConfirmNo) month10ConfirmNo.addEventListener('click', closeMonth10Confirm);
+    if (month10Confirm) {
+        month10Confirm.addEventListener('click', event => {
+            if (event.target === month10Confirm) closeMonth10Confirm();
+        });
+    }
+
     function switchMonth(toMonth) {
         if (currentMonth === toMonth) {
             closeMonthPicker();
@@ -362,7 +404,7 @@ document.addEventListener("DOMContentLoaded", () => {
         closeMonthPicker();
 
         setTimeout(() => {
-            const views = [month1View, month2View, month3View, month4View, month5View, month6View, month7View, month8View, month9View];
+            const views = [month1View, month2View, month3View, month4View, month5View, month6View, month7View, month8View, month9View, month10View];
             views.forEach(v => { if (v) v.classList.remove('active', 'exit-left', 'exit-right'); });
 
             const direction = currentMonth < toMonth ? 'exit-left' : 'exit-right';
@@ -411,7 +453,11 @@ document.addEventListener("DOMContentLoaded", () => {
     monthPickerCards.forEach(card => {
         card.addEventListener('click', () => {
             const toMonth = Number(card.dataset.month);
-            if (toMonth >= 1 && toMonth <= totalMonths) switchMonth(toMonth);
+            if (toMonth === 10) {
+                openMonth10Confirm();
+            } else if (toMonth >= 1 && toMonth < totalMonths) {
+                switchMonth(toMonth);
+            }
         });
     });
 
@@ -423,8 +469,241 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') closeMonthPicker();
+        if (event.key === 'Escape') {
+            closeMonthPicker();
+            closeMonth10Confirm();
+        }
     });
+
+    // 3.5. ASCII-цветок для финального месяца
+    const bloomCanvas = document.getElementById('bloomCanvas');
+    if (bloomCanvas) {
+        const context = bloomCanvas.getContext('2d');
+        const glowCanvas = document.createElement('canvas');
+        const glowContext = glowCanvas.getContext('2d');
+        const atlasCanvas = document.createElement('canvas');
+        const atlasContext = atlasCanvas.getContext('2d');
+        const flowerCharacters = [...'длятебя·'];
+        const shadeCount = 20;
+        const flowerLayers = [[6, 1], [5, 0.82], [5, 0.64], [4, 0.48], [3, 0.34]];
+        const uSteps = 36;
+        const vSteps = 36;
+        const pointBuffer = new Float32Array((uSteps + 1) * (vSteps + 1) * 3);
+        const smoothEase = value => {
+            value = Math.max(0, Math.min(1, value));
+            return value * value * (3 - 2 * value);
+        };
+        let width = 0;
+        let height = 0;
+        let cellSize = 0;
+        let columns = 0;
+        let rows = 0;
+        let depthBuffer;
+        let shadeBuffer;
+        let scatteredParts = null;
+        let startTime = null;
+        let lastFrame = 0;
+        let hasRevealedMonth10 = false;
+
+        function flowerColor(shade) {
+            const stops = [[0, [45, 0, 22]], [0.45, [190, 10, 90]], [0.7, [255, 60, 150]], [1, [255, 245, 250]]];
+            let stopIndex = 1;
+            while (stopIndex < 3 && shade > stops[stopIndex][0]) stopIndex++;
+            const [start, startColor] = stops[stopIndex - 1];
+            const [end, endColor] = stops[stopIndex];
+            const blend = (shade - start) / (end - start);
+            return `rgb(${startColor.map((channel, index) => Math.round(channel + (endColor[index] - channel) * blend)).join(',')})`;
+        }
+
+        function resizeFlower() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = bloomCanvas.clientWidth * dpr;
+            height = bloomCanvas.clientHeight * dpr;
+            if (!width || !height) return;
+            bloomCanvas.width = width;
+            bloomCanvas.height = height;
+            cellSize = Math.max(4, Math.round(Math.min(width, height) / 80));
+            columns = Math.ceil(width / cellSize);
+            rows = Math.ceil(height / cellSize);
+            depthBuffer = new Float32Array(columns * rows);
+            shadeBuffer = new Float32Array(columns * rows);
+            glowCanvas.width = Math.ceil(width / 6);
+            glowCanvas.height = Math.ceil(height / 6);
+            atlasCanvas.width = cellSize * 2 * flowerCharacters.length;
+            atlasCanvas.height = cellSize * 2 * shadeCount;
+            atlasContext.font = `bold ${cellSize * 1.35}px ui-monospace, Menlo, Consolas, monospace`;
+            atlasContext.textAlign = 'center';
+            atlasContext.textBaseline = 'middle';
+            for (let shade = 0; shade < shadeCount; shade++) {
+                atlasContext.fillStyle = flowerColor(shade / (shadeCount - 1));
+                flowerCharacters.forEach((character, index) => {
+                    atlasContext.fillText(character, cellSize * (2 * index + 1), cellSize * (2 * shade + 1));
+                });
+            }
+            scatteredParts = null;
+        }
+
+        function renderFlower(time) {
+            depthBuffer.fill(-1e9);
+            shadeBuffer.fill(-1);
+            const bloom = smoothEase((time - 0.3) / 4.5);
+            const yaw = time * 0.45;
+            const size = Math.min(width, height) * 0.47 / cellSize;
+            const cosineTilt = Math.cos(0.95);
+            const sineTilt = Math.sin(0.95);
+
+            flowerLayers.forEach(([petalCount, length], layer) => {
+                for (let petal = 0; petal < petalCount; petal++) {
+                    const angle = 6.2832 * petal / petalCount + layer * 0.55 + yaw;
+                    const cosineAngle = Math.cos(angle);
+                    const sineAngle = Math.sin(angle);
+                    const tilt = 1.4 + (layer * 0.31 - 1.4) * bloom;
+                    for (let uIndex = 0; uIndex <= uSteps; uIndex++) {
+                        const u = uIndex / uSteps;
+                        const petalElevation = tilt + (0.75 - bloom * 0.3) * u * u;
+                        const petalWidth = length * 0.43 * Math.pow(Math.sin(Math.PI * (0.04 + u * 0.91)), 0.45);
+                        for (let vIndex = 0; vIndex <= vSteps; vIndex++) {
+                            const v = vIndex / vSteps * 2 - 1;
+                            const radius = u * length * Math.cos(petalElevation) + 0.05;
+                            const side = v * petalWidth * (0.35 + 0.65 * bloom);
+                            const y = u * length * Math.sin(petalElevation) + v * v * petalWidth * 0.32 + layer * 0.035 + Math.sin(v * 7 + petal) * u * u * 0.025;
+                            const pointIndex = (uIndex * (vSteps + 1) + vIndex) * 3;
+                            pointBuffer[pointIndex] = radius * cosineAngle - side * sineAngle;
+                            pointBuffer[pointIndex + 1] = y;
+                            pointBuffer[pointIndex + 2] = radius * sineAngle + side * cosineAngle;
+                        }
+                    }
+
+                    for (let uIndex = 0; uIndex <= uSteps; uIndex++) {
+                        for (let vIndex = 0; vIndex <= vSteps; vIndex++) {
+                            const pointIndex = (uIndex * (vSteps + 1) + vIndex) * 3;
+                            const uOffset = (uIndex < uSteps ? vSteps + 1 : -(vSteps + 1)) * 3;
+                            const vOffset = (vIndex < vSteps ? 1 : -1) * 3;
+                            const ax = pointBuffer[pointIndex + uOffset] - pointBuffer[pointIndex];
+                            const ay = pointBuffer[pointIndex + uOffset + 1] - pointBuffer[pointIndex + 1];
+                            const az = pointBuffer[pointIndex + uOffset + 2] - pointBuffer[pointIndex + 2];
+                            const bx = pointBuffer[pointIndex + vOffset] - pointBuffer[pointIndex];
+                            const by = pointBuffer[pointIndex + vOffset + 1] - pointBuffer[pointIndex + 1];
+                            const bz = pointBuffer[pointIndex + vOffset + 2] - pointBuffer[pointIndex + 2];
+                            let nx = ay * bz - az * by;
+                            let ny = az * bx - ax * bz;
+                            let nz = ax * by - ay * bx;
+                            const normalLength = Math.hypot(nx, ny, nz) || 1;
+                            nx /= normalLength;
+                            ny /= normalLength;
+                            nz /= normalLength;
+
+                            const x = pointBuffer[pointIndex];
+                            const y = pointBuffer[pointIndex + 1] - 0.2;
+                            const z = pointBuffer[pointIndex + 2];
+                            const screenY = y * cosineTilt - z * sineTilt;
+                            const depth = y * sineTilt + z * cosineTilt;
+                            const perspective = size * (1 + depth * 0.12);
+                            const screenX = Math.round(columns / 2 + x * perspective);
+                            const screenRow = Math.round(rows * 0.52 - screenY * perspective);
+                            if (screenX < 0 || screenRow < 0 || screenX >= columns || screenRow >= rows) continue;
+
+                            const bufferIndex = screenRow * columns + screenX;
+                            if (depth <= depthBuffer[bufferIndex]) continue;
+                            depthBuffer[bufferIndex] = depth;
+
+                            const u = uIndex / uSteps;
+                            const edge = Math.abs(vIndex / vSteps * 2 - 1);
+                            const rim = edge > 0.84 ? 0.4 : (u > 0.9 || edge > 0.68 ? 1.25 : 1);
+                            const sideLight = 0.8 - (x * 0.45 - z * 0.3);
+                            const diffuse = Math.abs(nx * -0.45 + ny * 0.7 + nz * 0.55);
+                            shadeBuffer[bufferIndex] = Math.min(1, (0.04 + u * u * u * 0.68 + diffuse * diffuse * 0.2) * rim * (petal % 2 ? 0.8 : 1.15) * Math.max(0.6, Math.min(1.35, sideLight)));
+                        }
+                    }
+                }
+            });
+        }
+
+        function drawCharacter(x, y, characterIndex, shade) {
+            context.drawImage(
+                atlasCanvas,
+                characterIndex * cellSize * 2,
+                Math.round(shade * (shadeCount - 1)) * cellSize * 2,
+                cellSize * 2,
+                cellSize * 2,
+                x - cellSize,
+                y - cellSize,
+                cellSize * 2,
+                cellSize * 2
+            );
+        }
+
+        function animateFlower(milliseconds) {
+            if (startTime === null) startTime = lastFrame = milliseconds;
+            const time = ((milliseconds - startTime) / 1000) % 15;
+            const delta = Math.min(0.05, (milliseconds - lastFrame) / 1000);
+            lastFrame = milliseconds;
+            context.clearRect(0, 0, width, height);
+
+            if (time < 10.6) {
+                scatteredParts = null;
+                renderFlower(time);
+                context.globalAlpha = smoothEase(time / 0.8);
+                for (let row = 0; row < rows; row++) {
+                    for (let column = 0; column < columns; column++) {
+                        const shade = shadeBuffer[row * columns + column];
+                        if (shade >= 0) drawCharacter(column * cellSize, row * cellSize, (column + row * 3) % flowerCharacters.length, shade);
+                    }
+                }
+
+                const centerBloom = smoothEase((time - 2) / 2);
+                context.fillStyle = '#ffd66b';
+                for (let seed = 0; seed < 14; seed++) {
+                    const angle = seed * 2.4 + time * 0.45;
+                    const radius = Math.sqrt(seed / 14) * Math.min(width, height) * 0.035;
+                    context.globalAlpha = centerBloom;
+                    context.fillRect(width / 2 + Math.cos(angle) * radius, rows * cellSize * 0.47 + Math.sin(angle) * radius * 0.6, cellSize * 0.55, cellSize * 0.55);
+                }
+
+                if (time >= 4.8 && !hasRevealedMonth10) {
+                    hasRevealedMonth10 = true;
+                    month10View?.classList.add('month10-revealed');
+                    document.querySelector('.month10-title-card')?.setAttribute('aria-hidden', 'false');
+                }
+            } else {
+                if (!scatteredParts) {
+                    if (!shadeBuffer.some(shade => shade >= 0)) renderFlower(10.6);
+                    scatteredParts = [];
+                    shadeBuffer.forEach((shade, index) => {
+                        if (shade < 0) return;
+                        const x = index % columns * cellSize;
+                        const y = Math.floor(index / columns) * cellSize;
+                        const angle = Math.atan2(y - height * 0.5, x - width / 2) + (Math.random() - 0.5);
+                        const velocity = cellSize * (2 + Math.random() * 12);
+                        scatteredParts.push({ x, y, shade, characterIndex: index % flowerCharacters.length, velocityX: Math.cos(angle) * velocity, velocityY: Math.sin(angle) * velocity, phase: Math.random() * 6 });
+                    });
+                }
+                context.globalAlpha = 1 - smoothEase((time - 11.6) / 3);
+                scatteredParts.forEach(part => {
+                    part.x += part.velocityX * delta;
+                    part.y += (part.velocityY + Math.sin(time * 3 + part.phase) * cellSize * 3) * delta;
+                    drawCharacter(part.x, part.y, part.characterIndex, part.shade);
+                });
+            }
+
+            context.globalAlpha = 1;
+            glowContext.clearRect(0, 0, glowCanvas.width, glowCanvas.height);
+            glowContext.drawImage(bloomCanvas, 0, 0, glowCanvas.width, glowCanvas.height);
+            context.globalCompositeOperation = 'lighter';
+            context.globalAlpha = 0.55;
+            context.drawImage(glowCanvas, 0, 0, width, height);
+            context.globalCompositeOperation = 'source-over';
+            context.globalAlpha = 1;
+            window.requestAnimationFrame(animateFlower);
+        }
+
+        resizeFlower();
+        window.addEventListener('resize', resizeFlower);
+        startMonth10Bloom = () => {
+            resizeFlower();
+            if (startTime === null) window.requestAnimationFrame(animateFlower);
+        };
+    }
 
     // ==================================================================== //
     // 9. МОДУЛЬ ТЕСТА (QUIZ)
