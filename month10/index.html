@@ -204,9 +204,6 @@ pre b{font-weight:400;color:#f2709c}
 .photos .flex-carousel{height:460px}
 .photos{text-align:center}
 #num{margin:8px 0 14px;font:14px ui-monospace,Menlo,monospace}
-.addbtn{display:inline-block;padding:12px 22px;border:1px solid #f2709c;border-radius:99px;font:15px system-ui,sans-serif;cursor:pointer}
-.addbtn input{position:absolute;width:1px;height:1px;opacity:0}
-.addbtn:focus-within{outline:2px solid #fff}
 #num{text-align:center;color:#f2709c;font:14px ui-monospace,Menlo,monospace;margin-top:8px}
 </style>
 </head>
@@ -216,10 +213,9 @@ pre b{font-weight:400;color:#f2709c}
 <canvas id="c" role="img" aria-label="Цветок из букв"></canvas>
 <div class="win"><div class="bar"><i></i><i></i><i></i>bloom.py — main()</div><pre id="code" aria-hidden="true"></pre></div>
 </div>
-<!-- ЛЕНТА ФОТО. Сами фото добавляются в файле photos.js -->
+<!-- ЛЕНТА ФОТО. Фото: положи в папку images и запусти update-photos.bat -->
 <section class="photos" data-index="Наши фото"><div class="flex-carousel" id="flex" tabindex="0" role="region" aria-label="Наши фото"></div>
-<p id="num" aria-live="polite"></p>
-<label class="addbtn">Добавить фото<input id="add" type="file" accept="image/*" multiple></label></section>
+<p id="num" aria-live="polite"></p></section>
 <!-- КНИЖКА И ПИСЬМО: свой текст пиши здесь -->
 <section class="letter" id="letter">
 <!-- From Uiverse.io by eslam-hany - https://uiverse.io/eslam-hany/selfish-bobcat-73
@@ -1359,7 +1355,8 @@ addEventListener('scroll',paint,{passive:true});new ResizeObserver(measure).obse
 })();
 </script>
 <script src="photos.js"></script>
+<!-- 1) список фото  2) код ленты (его менять не нужно) -->
+<script src="photos.js"></script>
 <script src="carousel.js"></script>
-<script src="carousel-fallback.js"></script>
 </body>
 </html>
