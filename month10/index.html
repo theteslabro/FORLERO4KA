@@ -205,30 +205,85 @@ pre b{font-weight:400;color:#f2709c}
 .photos{text-align:center}
 #num{margin:8px 0 14px;font:14px ui-monospace,Menlo,monospace}
 #num{text-align:center;color:#f2709c;font:14px ui-monospace,Menlo,monospace;margin-top:8px}
+/* телефоны */
+body{overflow-x:hidden}
+@media (max-width:700px){.photos .flex-carousel{height:min(420px,62svh)}.win{font-size:11px}.si{right:4px}}
+/* From Uiverse.io by kennyotsu - https://uiverse.io/kennyotsu/witty-deer-12
+   MIT License, Copyright (c) kennyotsu (kotsu) */
+.tilt-wrap{display:flex;justify-content:center;align-items:center;min-height:660px;padding-bottom:40px}
+.tilt{position:relative;width:min(400px,86vw);height:min(560px,78vh);transition:200ms;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.tilt:active{width:min(384px,83vw);height:min(540px,75vh)}
+.tilt-canvas{position:absolute;inset:0;z-index:5;perspective:800px;display:grid;grid-template:repeat(5,1fr)/repeat(5,1fr)}
+.tilt-tr{position:relative;z-index:200;cursor:pointer}
+.tilt-card{position:absolute;inset:0;z-index:0;display:flex;justify-content:center;align-items:center;border-radius:20px;transition:700ms;background:linear-gradient(43deg,#0d0d0f 0%,#2b2c30 55%,#77797f 100%)}
+.tilt-card::before{content:'';position:absolute;width:100%;height:100%;z-index:-1;background:inherit;border-radius:inherit;filter:blur(2rem);opacity:.3;transition:200ms}
+.tilt:hover .tilt-card::before{opacity:.8}
+.tilt-title{position:absolute;opacity:0;transition:opacity 300ms 100ms;text-align:center;padding:0 32px;font:500 clamp(18px,5vw,22px)/1.65 system-ui,sans-serif;color:#fff}
+.tilt-sub{position:absolute;top:28px;width:100%;text-align:center;color:#a6a8ae;font:14px system-ui,sans-serif}
+.tilt-prompt{position:absolute;bottom:14px;left:14px;max-width:200px;margin:0;font:700 20px/1.25 system-ui,sans-serif;color:#fff;z-index:2}
+.tilt-tr:hover~.tilt-card{transition:300ms;filter:brightness(1.15)}
+.tilt-tr:hover~.tilt-card .tilt-title{opacity:1}
+.tilt-tr:hover~.tilt-card .tilt-prompt,.tilt-tr:hover~.tilt-card .tilt-sub{opacity:0}
+.tilt-tr:nth-child(1):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(20deg) rotateY(-10deg)}
+.tilt-tr:nth-child(2):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(20deg) rotateY(-5deg)}
+.tilt-tr:nth-child(3):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(20deg) rotateY(0deg)}
+.tilt-tr:nth-child(4):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(20deg) rotateY(5deg)}
+.tilt-tr:nth-child(5):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(20deg) rotateY(10deg)}
+.tilt-tr:nth-child(6):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(10deg) rotateY(-10deg)}
+.tilt-tr:nth-child(7):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(10deg) rotateY(-5deg)}
+.tilt-tr:nth-child(8):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(10deg) rotateY(0deg)}
+.tilt-tr:nth-child(9):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(10deg) rotateY(5deg)}
+.tilt-tr:nth-child(10):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(10deg) rotateY(10deg)}
+.tilt-tr:nth-child(11):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(0deg) rotateY(-10deg)}
+.tilt-tr:nth-child(12):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(0deg) rotateY(-5deg)}
+.tilt-tr:nth-child(13):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(0deg) rotateY(0deg)}
+.tilt-tr:nth-child(14):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(0deg) rotateY(5deg)}
+.tilt-tr:nth-child(15):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(0deg) rotateY(10deg)}
+.tilt-tr:nth-child(16):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(-10deg) rotateY(-10deg)}
+.tilt-tr:nth-child(17):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(-10deg) rotateY(-5deg)}
+.tilt-tr:nth-child(18):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(-10deg) rotateY(0deg)}
+.tilt-tr:nth-child(19):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(-10deg) rotateY(5deg)}
+.tilt-tr:nth-child(20):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(-10deg) rotateY(10deg)}
+.tilt-tr:nth-child(21):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(-20deg) rotateY(-10deg)}
+.tilt-tr:nth-child(22):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(-20deg) rotateY(-5deg)}
+.tilt-tr:nth-child(23):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(-20deg) rotateY(0deg)}
+.tilt-tr:nth-child(24):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(-20deg) rotateY(5deg)}
+.tilt-tr:nth-child(25):hover~.tilt-card{transition:125ms ease-in-out;transform:rotateX(-20deg) rotateY(10deg)}
+@media (max-width:700px){.photos{padding:40px 0 72px}}
+/* Шапка со стеклом (DistortedGlass, Cult UI). Сила размытия: blur(10px) */
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:9;overflow:hidden;border-radius:0 0 16px 16px;background:rgba(15,23,42,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#f8fafc;font:14px/1.6 system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);transform:translateY(-110%);visibility:hidden;transition:transform .35s,visibility .35s}
+.topbar.on{transform:none;visibility:visible}
+.topbar header{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 24px}
+.topbar b{font-size:16px}.topbar nav{display:flex;gap:16px}
+.topbar nav a{color:#cbd5e1;text-decoration:none}
+.topbar .go{padding:6px 16px;border-radius:6px;background:#f8fafc;color:#0f172a;text-decoration:none}
+.topbar-glass{position:relative;margin-top:-10px;height:34px;overflow:hidden;border-radius:0 0 16px 16px;border:1px solid #f5f5f51a;pointer-events:none}
+.topbar-glass i{position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 50%,rgb(255 255 255/0),rgba(255,255,255,.2) 10px,rgb(255 255 255) 31px);background-size:6px 6px;filter:url(#fractal-noise-glass)}
+@media (max-width:767px){.topbar nav{display:none}}
 </style>
 </head>
 <body>
-<div class="hero" data-index="Цветок">
+<div id="top" class="hero" data-index="Цветок">
 <h1 aria-label="10 месяцев вместе"><div id="tech"><canvas></canvas></div></h1>
 <canvas id="c" role="img" aria-label="Цветок из букв"></canvas>
 <div class="win"><div class="bar"><i></i><i></i><i></i>bloom.py — main()</div><pre id="code" aria-hidden="true"></pre></div>
 </div>
 <!-- ЛЕНТА ФОТО. Фото: положи в папку images и запусти update-photos.bat -->
-<section class="photos" data-index="Наши фото"><div class="flex-carousel" id="flex" tabindex="0" role="region" aria-label="Наши фото"></div>
+<section id="photos" class="photos" data-index="Наши фото"><div class="flex-carousel" id="flex" tabindex="0" role="region" aria-label="Наши фото"></div>
 <p id="num" aria-live="polite"></p></section>
-<!-- КНИЖКА И ПИСЬМО: свой текст пиши здесь -->
-<section class="letter" id="letter">
-<!-- From Uiverse.io by eslam-hany - https://uiverse.io/eslam-hany/selfish-bobcat-73
-     MIT License, Copyright (c) eslam-hany (Eslam Hany) -->
-<div class="lovebook" tabindex="0" data-index="Открой меня">
-  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-  <div class="lovebook-cover"><p>Открой меня</p></div>
-</div>
-<div class="trailcard" data-index="Письмо"><div class="trail" aria-hidden="true"><i></i></div>
-<p>Любовь моя, за эти десять месяцев обычные дни перестали быть обычными.</p>
-<p>Спасибо за твой смех, за твоё тепло и за то, что с тобой можно быть собой.</p>
-<p>Я выбираю тебя сегодня и хочу выбирать дальше.</p>
-<p class="sign">С любовью, твой человек</p>
+<!-- From Uiverse.io by kennyotsu - https://uiverse.io/kennyotsu/witty-deer-12
+   MIT License, Copyright (c) kennyotsu (kotsu) -->
+<!-- ТЕКСТ КАРТОЧКИ: tilt-prompt видно сразу, tilt-title при наведении или нажатии -->
+<section id="card" class="tilt-wrap" data-index="Для тебя">
+<div class="tilt" ontouchstart="">
+  <div class="tilt-canvas"><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div><div class="tilt-tr"></div>
+    <div class="tilt-card">
+      <p class="tilt-prompt">Наведи пальцем</p>
+      <div class="tilt-title">Любовь моя, с тобой даже самый обычный день становится тёплым.<br><br>Спасибо, что ты есть. Я очень тебя люблю.</div>
+      <div class="tilt-sub">10 месяцев</div>
+    </div>
+  </div>
 </div>
 </section>
 <script>
@@ -249,7 +304,8 @@ function color(s){ // тёмно-бордовый → малиновый → б�
   return `rgb(${A.map((v,j)=>Math.round(v+(B[j]-v)*k))})`;
 }
 function resize(){
-  const d = Math.min(devicePixelRatio||1, 2);
+  const d = Math.min(devicePixelRatio||1, innerWidth<700 ? 1.5 : 2);
+  if (c.width===Math.floor(c.clientWidth*d) && c.height===Math.floor(c.clientHeight*d)) return;
   W = c.width = c.clientWidth*d; H = c.height = c.clientHeight*d;
   cell = Math.max(4, Math.round(Math.min(W,H)/80));
   cols = Math.ceil(W/cell); rows = Math.ceil(H/cell);
@@ -317,8 +373,10 @@ function put(x,y,ci,s){
   g.drawImage(atlas, ci*cell*2, Math.round(s*(SHADES-1))*cell*2, cell*2, cell*2,
               x-cell, y-cell, cell*2, cell*2);
 }
-let last = 0, start = null;
+let last = 0, start = null, onScreen = true;
+new IntersectionObserver(([e])=>onScreen=e.isIntersecting).observe(c);
 function frame(ms){
+  if (!onScreen){ requestAnimationFrame(frame); return; } // цветок не виден, не тратим батарею
   if (start === null) start = last = ms;
   const t = ((ms-start)/1000) % CYCLE, dt = Math.min(.05,(ms-last)/1000); last = ms;
   g.clearRect(0,0,W,H);
@@ -1358,5 +1416,14 @@ addEventListener('scroll',paint,{passive:true});new ResizeObserver(measure).obse
 <!-- 1) список фото  2) код ленты (его менять не нужно) -->
 <script src="photos.js"></script>
 <script src="carousel.js"></script>
+<!-- ШАПКА СО СТЕКЛОМ. Названия ссылок меняй здесь -->
+<div class="topbar">
+<header><b>Мы</b><nav><a href="#top">Цветок</a><a href="#photos">Фото</a><a href="#card">Для тебя</a></nav><a class="go" href="#card">Открыть</a></header>
+<div class="topbar-glass" aria-hidden="true"><i></i></div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="fractal-noise-glass"><feTurbulence type="fractalNoise" baseFrequency="0.12 0.12" numOctaves="1" result="warp"/><feDisplacementMap xChannelSelector="R" yChannelSelector="G" scale="30" in="SourceGraphic" in2="warp"/></filter></svg>
+<script>
+(()=>{const t=document.querySelector('.topbar');const f=()=>t.classList.toggle('on',scrollY>innerHeight*.4);addEventListener('scroll',f,{passive:true});f();})();
+</script>
 </body>
 </html>
